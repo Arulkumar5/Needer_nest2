@@ -42,13 +42,15 @@
   function renderAdminCoursesFromDb(courses) {
     const tbody = document.getElementById('adminCoursesBody');
     if (!tbody) return;
-    const labels = { school: 'School Students', college: 'College Students', adults: 'Adults' };
+    const labels = { school: 'School Students', adults: 'Adults' };
     tbody.innerHTML = courses.map(c => {
       const cats = (c.categories_csv ? c.categories_csv.split(',') : [])
         .map(a => `<span class="aud-pill">${esc(labels[a] || a)}</span>`).join(' ');
       const typeBadge = c.course_type === 'free'
         ? '<span class="status-badge badge-free" style="position:static">Free</span>'
-        : `<span class="status-badge badge-paid" style="position:static">Paid (₹${Number(c.price).toFixed(0)})</span>`;
+        : (c.course_type === 'paid'
+          ? `<span class="status-badge badge-paid" style="position:static">Paid (₹${Number(c.price).toFixed(0)})</span>`
+          : '<span style="color:var(--grey-mid);font-size:0.8rem">Not Configured</span>');
       const availBadge = Number(c.is_available) === 1
         ? '<span class="status-badge status-active">Available</span>'
         : '<span class="status-badge status-inactive">Unavailable</span>';
@@ -56,7 +58,7 @@
         <tr>
           <td><strong>${esc(c.title)}</strong><div style="font-size:0.75rem;color:var(--grey-mid)">${esc(c.topic)}${c.duration ? ' · ' + esc(c.duration) : ''}</div></td>
           <td><div style="display:flex;flex-wrap:wrap;gap:4px;">${cats || '<span style="color:var(--grey-mid)">None</span>'}</div></td>
-          <td>${esc(c.level)}</td>
+          <td>${c.level ? esc(c.level) : '<span style="color:var(--grey-mid)">—</span>'}</td>
           <td>${typeBadge}</td>
           <td><button type="button" onclick="adminToggleCourse(${Number(c.id)})" style="background:none;border:none;cursor:pointer">${availBadge}</button></td>
           <td>
@@ -155,10 +157,10 @@
     document.getElementById('editCourseId').value = c.id;
     document.getElementById('courseModalTitle').textContent = 'Edit Course';
     form.title.value = c.title || '';
-    form.topic.value = c.topic || 'Technology';
-    form.level.value = c.level || 'Beginner';
-    form.type.value = c.course_type || 'free';
-    form.price.value = c.course_type === 'paid' ? String(Number(c.price)) : '0';
+    form.topic.value = c.topic || 'Tamil';
+    form.level.value = c.level || '';
+    form.type.value = c.course_type || '';
+    form.price.value = c.course_type === 'paid' ? String(Number(c.price)) : '';
     form.duration.value = c.duration || '';
     form.available.value = Number(c.is_available) === 1 ? 'true' : 'false';
     form.desc.value = c.short_description || '';
@@ -178,7 +180,7 @@
         action: 'save',
         id: Number(document.getElementById('editCourseId').value || 0),
         title: addCourseForm.title.value.trim(),
-        topic: addCourseForm.topic.value,
+        topic: addCourseForm.topic.value.trim() || 'General',
         level: addCourseForm.level.value,
         type: addCourseForm.type.value,
         price: addCourseForm.price.value,

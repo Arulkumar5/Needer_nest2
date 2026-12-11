@@ -35,6 +35,8 @@
       <a href="#" class="sidebar-link" data-section="schedules"><span class="sl-icon">🗓</span> Class Schedules</a>
       <a href="#" class="sidebar-link" data-section="announcements"><span class="sl-icon">📢</span> Announcements</a>
       <a href="#" class="sidebar-link" data-section="gallery"><span class="sl-icon">🖼️</span> Gallery Photos</a>
+      <a href="#" class="sidebar-link" data-section="consultants"><span class="sl-icon">🧭</span> Manage Consultants</a>
+      <a href="#" class="sidebar-link" data-section="consultation-bookings"><span class="sl-icon">📅</span> Manage Bookings</a>
       <div class="sidebar-label">Finance</div>
       <a href="#" class="sidebar-link" data-section="payments"><span class="sl-icon">💰</span> Payments</a>
       <div class="sidebar-label">Settings</div>
@@ -276,6 +278,77 @@
       </div>
     </div>
 
+    <!-- Manage Consultants -->
+    <div id="dash-consultants" class="dash-section" style="display:none">
+      <div class="dash-topbar" style="margin-bottom:20px">
+        <div>
+          <div class="dash-title">Manage Consultants</div>
+          <p style="font-size:0.85rem;color:var(--grey-mid);margin-top:4px;">Add, edit, publish/unpublish consultants and manage their available time slots.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="adminAddConsultantBtn">+ Add Consultant</button>
+      </div>
+
+      <div class="dash-card" style="margin-bottom:24px;">
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Consultant</th><th>Category</th><th>Qualification &amp; Exp</th><th>Fee &amp; Modes</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="adminConsultantsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="dash-grid-2">
+        <div class="dash-card">
+          <div class="dash-card-title">Ask a Consultant – Questions</div>
+          <div id="adminQuestionsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-title">Consultant Reviews Moderation</div>
+          <div id="adminReviewsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manage Consultation Bookings -->
+    <div id="dash-consultation-bookings" class="dash-section" style="display:none">
+      <div class="dash-topbar" style="margin-bottom:20px">
+        <div>
+          <div class="dash-title">Manage Consultation Bookings</div>
+          <p style="font-size:0.85rem;color:var(--grey-mid);margin-top:4px;">Review, filter, confirm, reject, cancel, or complete student consultation requests.</p>
+        </div>
+      </div>
+
+      <div class="dash-card" style="margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;">
+          <input type="text" id="adminBookingSearch" class="form-input" placeholder="Search student name or ref...">
+          <select id="adminBookingConsultantFilter" class="form-select"><option value="">All Consultants</option></select>
+          <select id="adminBookingCategoryFilter" class="form-select">
+            <option value="">All Categories</option>
+            <option value="education">Education Consultants</option>
+            <option value="career">Career Consultants</option>
+          </select>
+          <input type="date" id="adminBookingDateFilter" class="form-input">
+          <select id="adminBookingStatusFilter" class="form-select">
+            <option value="">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Reference</th><th>Student</th><th>Consultant</th><th>Date &amp; Time</th><th>Mode</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="adminBookingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
   </main>
 </div>
 
@@ -337,23 +410,29 @@
       <input type="hidden" name="courseId" id="editCourseId" value="">
       <div class="form-group"><label class="form-label">Course Title <span class="req">*</span></label><input type="text" name="title" class="form-input" placeholder="e.g. Advanced JavaScript" required></div>
       <div class="form-group">
-        <label class="form-label">Assign Categories <span class="req">*</span></label>
+        <label class="form-label">Assign Learner Category <span class="req">*</span></label>
         <div style="display:flex;gap:16px;flex-wrap:wrap;padding:10px 14px;background:var(--grey);border-radius:var(--radius);">
           <label class="form-check"><input type="checkbox" name="audience" value="school"> <span>School Students</span></label>
-          <label class="form-check"><input type="checkbox" name="audience" value="college"> <span>College Students</span></label>
           <label class="form-check"><input type="checkbox" name="audience" value="adults"> <span>Adults</span></label>
         </div>
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">Topic</label>
-          <select name="topic" class="form-select">
-            <option>Technology</option><option>Programming</option><option>Soft Skills</option><option>Language</option><option>Career</option><option>Design</option>
-          </select>
+          <label class="form-label">Subject</label>
+          <input type="text" name="topic" list="subjectOptions" class="form-input" placeholder="e.g. Tamil, English, Mathematics" required>
+          <datalist id="subjectOptions">
+            <option value="Tamil">
+            <option value="English">
+            <option value="Mathematics">
+            <option value="Technology">
+            <option value="Games">
+            <option value="General">
+          </datalist>
         </div>
         <div class="form-group">
           <label class="form-label">Course Level</label>
           <select name="level" class="form-select">
+            <option value="">Not Configured</option>
             <option value="Beginner">Beginner</option>
             <option value="Intermediate">Intermediate</option>
             <option value="Advanced">Advanced</option>
@@ -363,9 +442,9 @@
       <div class="form-row">
         <div class="form-group">
           <label class="form-label">Course Type</label>
-          <select name="type" class="form-select"><option value="free">Free</option><option value="paid">Paid</option></select>
+          <select name="type" class="form-select"><option value="">Not Configured</option><option value="free">Free</option><option value="paid">Paid</option></select>
         </div>
-        <div class="form-group"><label class="form-label">Price (e.g. ₹999 or leave blank for Free)</label><input type="text" name="price" class="form-input" placeholder="FREE"></div>
+        <div class="form-group"><label class="form-label">Price (only if Paid, e.g. ₹999)</label><input type="text" name="price" class="form-input" placeholder="Optional"></div>
       </div>
       <div class="form-row">
         <div class="form-group"><label class="form-label">Duration (Optional)</label><input type="text" name="duration" class="form-input" placeholder="e.g. 8 Weeks"></div>
@@ -394,9 +473,125 @@
   </div>
 </div>
 
+<!-- Add / Edit Consultant Modal -->
+<div class="modal-overlay" id="consultantEditorModal">
+  <div class="modal" style="max-width:680px">
+    <button class="modal-close">✕</button>
+    <h2 class="modal-title" id="consultantModalTitle">Add New Consultant</h2>
+    <p class="modal-sub">Enter consultant profile details, category, fees, and publishing status.</p>
+    <form id="consultantEditorForm" enctype="multipart/form-data">
+      <input type="hidden" name="id" id="editConsultantId" value="">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Category <span class="req">*</span></label>
+          <select name="category_id" id="consultantCategorySelect" class="form-select" required></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Full Name <span class="req">*</span></label>
+          <input type="text" name="full_name" class="form-input" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Designation <span class="req">*</span></label>
+          <input type="text" name="designation" class="form-input" placeholder="e.g. Senior Academic Advisor" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Qualification</label>
+          <input type="text" name="qualification" class="form-input" placeholder="e.g. M.Sc, B.Ed">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Professional Experience</label>
+          <input type="text" name="experience" class="form-input" placeholder="e.g. 8+ Years">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Languages Known</label>
+          <input type="text" name="languages" class="form-input" placeholder="e.g. Tamil, English">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Specializations</label>
+        <input type="text" name="specialization" class="form-input" placeholder="e.g. School Education Guidance, Course Selection">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Consultation Fee (Optional)</label>
+          <input type="text" name="consultation_fee" class="form-input" placeholder="e.g. ₹499 / session">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Consultation Modes</label>
+          <select name="consultation_modes" class="form-select">
+            <option value="online,offline">Online &amp; Offline</option>
+            <option value="online">Online Only</option>
+            <option value="offline">Offline Only</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Online Meeting Link (Shared only when Confirmed)</label>
+          <input type="url" name="meeting_link" class="form-input" placeholder="https://meet.google.com/...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Profile Status</label>
+          <select name="status" class="form-select">
+            <option value="published">Published</option>
+            <option value="unpublished">Unpublished</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Profile Photograph (JPG, PNG, WebP)</label>
+          <input type="file" name="profile_photo" accept=".jpg,.jpeg,.png,.webp" class="form-input">
+        </div>
+        <div class="form-group" style="display:flex;align-items:flex-end;padding-bottom:10px;">
+          <label class="form-check"><input type="checkbox" name="free_initial_consultation" value="1"> <span>Offers Free Initial Consultation</span></label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Consultant Introduction</label>
+        <textarea name="introduction" class="form-textarea" style="min-height:85px" placeholder="Brief introduction about the consultant..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Save Consultant ✓</button>
+    </form>
+  </div>
+</div>
+
+<!-- Manage Consultant Availability Slots Modal -->
+<div class="modal-overlay" id="consultantSlotsModal">
+  <div class="modal" style="max-width:600px">
+    <button class="modal-close">✕</button>
+    <h2 class="modal-title" id="slotsModalTitle">Manage Available Dates &amp; Time Slots</h2>
+    <p class="modal-sub">Add available dates and time slots for this consultant.</p>
+    <form id="addSlotForm" style="margin-bottom:18px;">
+      <input type="hidden" name="consultant_id" id="slotConsultantId" value="">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Date</label><input type="date" name="available_date" class="form-input" required></div>
+        <div class="form-group"><label class="form-label">Start Time</label><input type="time" name="start_time" class="form-input" required></div>
+        <div class="form-group"><label class="form-label">End Time</label><input type="time" name="end_time" class="form-input" required></div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm">+ Add Time Slot</button>
+    </form>
+    <div id="consultantSlotsList" style="display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto;"></div>
+  </div>
+</div>
+
+<!-- Booking Details Modal -->
+<div class="modal-overlay" id="bookingDetailModal">
+  <div class="modal" style="max-width:560px">
+    <button class="modal-close">✕</button>
+    <h2 class="modal-title">Consultation Booking Details</h2>
+    <div id="bookingDetailBody" style="font-size:0.9rem;line-height:1.7;"></div>
+  </div>
+</div>
+
 <script src="../js/main.js"></script>
 <script src="../js/courses-store.js"></script>
 <script src="../js/admin-dashboard.js"></script>
+<script src="../js/admin-consultants.js"></script>
 <script>
 // Admin section switcher
 document.querySelectorAll('.sidebar-link[data-section]').forEach(link => {
@@ -426,7 +621,9 @@ function renderAdminCourses() {
     const cats = (c.audience || []).map(a => `<span class="aud-pill">${AUDIENCE_LABELS[a] || a}</span>`).join(' ');
     const typeBadge = c.type === 'free'
       ? '<span class="status-badge badge-free" style="position:static">Free</span>'
-      : `<span class="status-badge badge-paid" style="position:static">Paid (${c.price || ''})</span>`;
+      : (c.type === 'paid'
+        ? `<span class="status-badge badge-paid" style="position:static">Paid (${c.price || ''})</span>`
+        : '<span style="color:var(--grey-mid);font-size:0.8rem">Not Configured</span>');
     const availBadge = c.available !== false
       ? '<span class="status-badge status-active">Available</span>'
       : '<span class="status-badge status-inactive">Unavailable</span>';
@@ -434,7 +631,7 @@ function renderAdminCourses() {
       <tr>
         <td><strong>${c.title}</strong><div style="font-size:0.75rem;color:var(--grey-mid)">${c.topic}${c.duration ? ' · ' + c.duration : ''}</div></td>
         <td><div style="display:flex;flex-wrap:wrap;gap:4px;">${cats || '<span style="color:var(--grey-mid)">None</span>'}</div></td>
-        <td>${c.level}</td>
+        <td>${c.level || '<span style="color:var(--grey-mid)">—</span>'}</td>
         <td>${typeBadge}</td>
         <td><button type="button" onclick="toggleCourseAvail(${c.id})" style="background:none;border:none;cursor:pointer" title="Toggle availability">${availBadge}</button></td>
         <td>
@@ -478,10 +675,10 @@ window.openCourseEditor = function(id) {
 
   if (course) {
     form.title.value = course.title || '';
-    form.topic.value = course.topic || 'Technology';
-    form.level.value = course.level || 'Beginner';
-    form.type.value = course.type || 'free';
-    form.price.value = course.type === 'paid' ? (course.price || '') : 'FREE';
+    form.topic.value = course.topic || 'Tamil';
+    form.level.value = course.level || '';
+    form.type.value = course.type || '';
+    form.price.value = course.type === 'paid' ? (course.price || '') : '';
     form.duration.value = course.duration || '';
     form.available.value = course.available === false ? 'false' : 'true';
     form.desc.value = course.desc || '';
@@ -489,7 +686,7 @@ window.openCourseEditor = function(id) {
       cb.checked = (course.audience || []).includes(cb.value);
     });
   } else {
-    form.querySelectorAll('input[name="audience"]').forEach(cb => { cb.checked = true; });
+    form.querySelectorAll('input[name="audience"]').forEach(cb => { cb.checked = cb.value === 'school'; });
   }
   openModal('addCourseModal');
 };
@@ -505,18 +702,18 @@ document.getElementById('addCourseForm')?.addEventListener('submit', function(e)
   const courses = getCourses();
   const editId = parseInt(document.getElementById('editCourseId').value, 10);
   const type = this.type.value;
-  const priceVal = type === 'free' ? 'FREE' : (this.price.value.trim() || 'Paid');
+  const priceVal = type === 'free' ? 'FREE' : (type === 'paid' ? (this.price.value.trim() || 'Paid') : '');
 
   const payload = {
     title: this.title.value.trim(),
-    topic: this.topic.value,
+    topic: this.topic.value.trim() || 'General',
     audience,
     level: this.level.value,
     type,
     price: priceVal,
     duration: this.duration.value.trim(),
     available: this.available.value === 'true',
-    desc: this.desc.value.trim() || 'Course description to be updated by admin.'
+    desc: this.desc.value.trim()
   };
 
   if (editId) {

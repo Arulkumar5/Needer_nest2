@@ -27,9 +27,11 @@ try {
         $where[] = 'c.is_available = 1';
     }
 
-    if (in_array($cat, ['school', 'college', 'adults'], true)) {
+    if (in_array($cat, ['school', 'adults'], true)) {
         $where[] = 'EXISTS (SELECT 1 FROM course_categories cc_f WHERE cc_f.course_id = c.id AND cc_f.category_slug = ?)';
         $params[] = $cat;
+    } else {
+        $where[] = "EXISTS (SELECT 1 FROM course_categories cc_f WHERE cc_f.course_id = c.id AND cc_f.category_slug IN ('school', 'adults'))";
     }
 
     if (in_array($type, ['free', 'paid'], true)) {
@@ -81,7 +83,9 @@ try {
 
     $courses = array_map(static function (array $r): array {
         $cats = $r['categories_csv'] ? explode(',', $r['categories_csv']) : [];
-        $isFree = $r['course_type'] === 'free';
+        $courseType = $r['course_type'] ?? '';
+        $isFree = $courseType === 'free';
+        $isPaid = $courseType === 'paid';
         $priceNum = (float) $r['price'];
         $oldPriceNum = $r['old_price'] !== null ? (float) $r['old_price'] : null;
 
@@ -92,16 +96,16 @@ try {
             'title'     => $r['title'],
             'topic'     => $r['topic'],
             'audience'  => $cats,
-            'level'     => $r['level'],
-            'type'      => $r['course_type'],
-            'price'     => $isFree ? 'FREE' : ('₹' . number_format($priceNum, 0)),
+            'level'     => $r['level'] ?? '',
+            'type'      => $courseType,
+            'price'     => $isFree ? 'FREE' : ($isPaid ? ('₹' . number_format($priceNum, 0)) : ''),
             'priceNum'  => $priceNum,
             'oldPrice'  => $oldPriceNum ? ('₹' . number_format($oldPriceNum, 0)) : '',
             'duration'  => $r['duration'] ?? '',
-            'badge'     => $r['badge_label'] ?: ($isFree ? 'Free' : 'Paid'),
-            'badgeClass'=> $isFree ? ($r['badge_label'] === 'Popular' ? 'badge-popular' : 'badge-free') : 'badge-paid',
-            'image'     => $r['image_url'] ?: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=600&q=80',
-            'desc'      => $r['short_description'],
+            'badge'     => $r['badge_label'] ?: ($isFree ? 'Free' : ($isPaid ? 'Paid' : '')),
+            'badgeClass'=> $isFree ? ($r['badge_label'] === 'Popular' ? 'badge-popular' : 'badge-free') : ($isPaid ? 'badge-paid' : ''),
+            'image'     => $r['image_url'] ?: '',
+            'desc'      => $r['short_description'] ?? '',
             'available' => (bool) $r['is_available'],
         ];
     }, $rows);

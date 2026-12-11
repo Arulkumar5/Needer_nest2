@@ -944,16 +944,58 @@ const NEEDERS_NEST_WHATSAPP_MESSAGE = 'Hello NEEDERS NEST! I would like to know 
   document.body.appendChild(wrap);
 })();
 
+/* ---- Floating Instagram Button ---- */
+const NEEDERS_NEST_INSTAGRAM_URL = 'https://www.instagram.com/needersnest/';
+
+(function initFloatingInstagram() {
+  if (!document.body || document.getElementById('igFloatBtn')) return;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'ig-float-wrap';
+  wrap.innerHTML = `
+    <span class="wa-tooltip" aria-hidden="true">Follow on Instagram</span>
+    <a id="igFloatBtn"
+       class="ig-float-btn"
+       href="${NEEDERS_NEST_INSTAGRAM_URL}"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Follow NEEDERS NEST on Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/>
+      </svg>
+    </a>
+  `;
+  document.body.appendChild(wrap);
+})();
+
 /* ---- Animated Mentor Profile Card Modal ---- */
 const MENTORS_DATA = {
   oviya: {
-    name: 'Oviya S',
+    name: 'Ms. Oviya Saravanan',
     role: 'Founder & Visionary – Needers Nest',
     photo: '../images/founder.png',
     qualification: '',
     experience: 'Trained 200+ Phonics & 140+ Spoken English Learners',
     specialization: 'Phonics, Spoken English, Confidence & Life Skills',
-    bio: 'Oviya S is an aspiring education entrepreneur, passionate educator and lifelong learner who founded Needers Nest to connect learners, educators and trainers through knowledge sharing and skill development.'
+    bio: 'Ms. Oviya Saravanan is an aspiring education entrepreneur, passionate educator and lifelong learner who founded Needers Nest to connect learners, educators and trainers through knowledge sharing and skill development.'
+  },
+  poornima: {
+    name: 'Poornima Saravanan',
+    role: 'Co-Founder – NEEDERS NEST',
+    photo: '../images/poornima.jpg',
+    qualification: 'B.Pharm',
+    experience: 'Academic Achiever & Social Contributor',
+    specialization: 'Leadership, Knowledge Sharing & Social Impact',
+    bio: 'Poornima Saravanan is a B.Pharm graduate, academic achiever, and dedicated social contributor with a passion for learning, leadership, and social impact. As a Co-Founder of NEEDERS NEST, she shares the vision of empowering learners, encouraging knowledge sharing, and nurturing future leaders. “Knowledge becomes more powerful when it is shared, and success becomes meaningful when it inspires others.”'
+  },
+  vaishnavi: {
+    name: 'Vaishnavi Saravanan',
+    role: 'Co-Founder – Needers Nest | Educator | Author',
+    photo: '../images/vaishnavi.jpg',
+    qualification: 'Biochemistry Graduate',
+    experience: 'Trained 200+ Students · Author (Ancient Indian History)',
+    specialization: 'Education, Leadership & Community Empowerment',
+    bio: 'A Biochemistry graduate, Educator and Author passionate about knowledge, leadership and humanity. Having trained 200+ students and authored a book on Ancient Indian History, she is dedicated to empowering individuals and creating meaningful opportunities through education. Motto: Educate Minds. Empower Lives. Connect Hearts. Serve Humanity.'
   },
   karthikeyan: {
     name: 'V. Karthikeyan',

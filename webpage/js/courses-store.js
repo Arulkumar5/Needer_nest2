@@ -2,160 +2,64 @@
    NEEDERS NEST - Shared Course Data & Category Filtering
    ========================================= */
 (function () {
-  const STORAGE_KEY = 'nn_courses_v1';
+  const STORAGE_KEY = 'nn_courses_v2';
 
-  const DEFAULT_COURSES = [
-    {
-      id: 1,
-      detailId: 1,
-      title: 'Web Development Basics',
-      topic: 'Technology',
-      audience: ['school', 'college', 'adults'],
-      level: 'Beginner',
-      type: 'free',
-      price: 'FREE',
-      oldPrice: '',
-      duration: '8 Weeks',
-      students: '2.4k students',
-      badge: '🔥 Popular',
-      badgeClass: 'badge-popular',
-      image: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=600&q=80',
-      desc: 'Learn HTML, CSS, and JavaScript from scratch. Build real websites and launch your tech career.',
-      available: true
-    },
-    {
-      id: 2,
-      detailId: 2,
-      title: 'Python Programming',
-      topic: 'Programming',
-      audience: ['school', 'college', 'adults'],
-      level: 'Intermediate',
-      type: 'paid',
-      price: '₹999',
-      oldPrice: '₹2,499',
-      duration: '10 Weeks',
-      students: '1.8k students',
-      badge: 'Paid',
-      badgeClass: 'badge-paid',
-      image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=80',
-      desc: 'Master Python from basics to advanced. Build projects, automation scripts, and data tools.',
-      available: true
-    },
-    {
-      id: 3,
-      detailId: 3,
-      title: 'Communication Skills',
-      topic: 'Soft Skills',
-      audience: ['school', 'college', 'adults'],
-      level: 'Beginner',
-      type: 'free',
-      price: 'FREE',
-      oldPrice: '',
-      duration: '4 Weeks',
-      students: '3.1k students',
-      badge: 'Free',
-      badgeClass: 'badge-free',
-      image: 'https://images.unsplash.com/photo-1560439514-4e9645039924?w=600&q=80',
-      desc: 'Develop powerful speaking, listening, and writing abilities for professional success.',
-      available: true
-    },
-    {
-      id: 4,
-      detailId: 4,
-      title: 'English Speaking',
-      topic: 'Language',
-      audience: ['school', 'college', 'adults'],
-      level: 'Beginner',
-      type: 'free',
-      price: 'FREE',
-      oldPrice: '',
-      duration: '6 Weeks',
-      students: '4.2k students',
-      badge: 'Free',
-      badgeClass: 'badge-free',
-      image: 'https://images.unsplash.com/photo-1543269865-cbf427effbad?w=600&q=80',
-      desc: 'Build confidence in English through real conversations, grammar tips, and vocabulary exercises.',
-      available: true
-    },
-    {
-      id: 5,
-      detailId: 7,
-      title: 'Graphic Design',
-      topic: 'Design',
-      audience: ['college', 'adults'],
-      level: 'Beginner',
-      type: 'paid',
-      price: '₹799',
-      oldPrice: '₹1,999',
-      duration: '8 Weeks',
-      students: '1.3k students',
-      badge: 'Paid',
-      badgeClass: 'badge-paid',
-      image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&q=80',
-      desc: 'Learn Canva, Photoshop, and design principles to create stunning visuals for brands.',
-      available: true
-    },
-    {
-      id: 6,
-      detailId: 6,
-      title: 'Career Guidance',
-      topic: 'Career',
-      audience: ['school', 'college'],
-      level: 'Beginner',
-      type: 'free',
-      price: 'FREE',
-      oldPrice: '',
-      duration: '2 Weeks',
-      students: '2.9k students',
-      badge: 'Free',
-      badgeClass: 'badge-free',
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80',
-      desc: 'Discover your strengths, choose the right career path, and create a roadmap for success.',
-      available: true
-    },
-    {
-      id: 7,
-      detailId: 8,
-      title: 'Interview Preparation',
-      topic: 'Career',
-      audience: ['college', 'adults'],
-      level: 'Intermediate',
-      type: 'paid',
-      price: '₹499',
-      oldPrice: '₹1,499',
-      duration: '3 Weeks',
-      students: '2.1k students',
-      badge: 'Paid',
-      badgeClass: 'badge-paid',
-      image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&q=80',
-      desc: 'Master interview techniques, HR rounds, group discussions, and body language for success.',
-      available: true
-    },
-    {
-      id: 8,
-      detailId: 5,
-      title: 'Computer Fundamentals',
-      topic: 'Technology',
-      audience: ['school', 'adults'],
-      level: 'Beginner',
-      type: 'free',
-      price: 'FREE',
-      oldPrice: '',
-      duration: '3 Weeks',
-      students: '5.1k students',
-      badge: 'Free',
-      badgeClass: 'badge-free',
-      image: 'https://images.unsplash.com/photo-1587620962725-abab19836f17?w=600&q=80',
-      desc: 'From typing to MS Office — master the basics every modern professional needs to know.',
-      available: true
-    }
+  const SCHOOL_COURSE_SEEDS = [
+    [1, 'Tamil Alphabet and Reading Basics', 'Tamil', 'images/tamil-alphabet.png'],
+    [2, 'Tamil Handwriting', 'Tamil', 'images/tamil-handwriting.jpg'],
+    [3, 'Creative Writing in Tamil', 'Tamil', 'images/tamil-creative-writing.jpg'],
+    [4, 'Tamil Public Speaking', 'Tamil', 'images/tamil-public-speaking.jpg'],
+    [5, 'Phonics', 'English', 'images/phonics.jpg'],
+    [6, 'Spoken English', 'English', 'images/spoken-english.jpg'],
+    [7, 'English Grammar', 'English', 'images/english-grammar.jpg'],
+    [8, 'Paragraph and Essay Writing', 'English', 'images/paragraph-essay-writing.png'],
+    [9, 'Story Telling', 'English', 'images/story-telling.jpg'],
+    [10, 'Public Speaking and Presentation', 'English', 'images/public-speaking-presentation.jpg'],
+    [11, 'Number Ninjas', 'Mathematics', 'images/number-ninjas.jpg'],
+    [12, 'Tables and Operation Boot Camp', 'Mathematics', 'images/tables-operation-bootcamp.jpg'],
+    [13, 'Basic Math', 'Mathematics', 'images/basic-math.png'],
+    [14, 'Computer Basics', 'Technology', 'images/computer-basics.png'],
+    [15, 'Web Design Basics', 'Technology', 'images/web-design-basics.png'],
+    [16, 'Presentation Pro', 'Technology', 'images/presentation-pro.jpg'],
+    [17, 'MS Office', 'Technology', 'images/ms-office.png'],
+    [18, 'Introduction to AI', 'Technology', 'images/introduction-to-ai.png'],
+    [19, 'Canva', 'Technology', 'images/canva.png'],
+    [20, 'Chess', 'Games', 'images/chess.jpg'],
+    [21, "Rubik's Cube", 'Games', 'images/rubiks-cube.jpg']
   ];
+
+  const DEFAULT_COURSES = SCHOOL_COURSE_SEEDS.map(([id, title, topic, image]) => ({
+    id,
+    detailId: id,
+    title,
+    topic,
+    audience: ['school'],
+    level: '',
+    type: '',
+    price: '',
+    oldPrice: '',
+    duration: '',
+    students: '',
+    badge: '',
+    badgeClass: '',
+    image: image || '',
+    desc: '',
+    available: true
+  }));
 
   const AUDIENCE_LABELS = {
     all: 'All Courses',
     school: 'School Students',
-    college: 'College Students',
     adults: 'Adults'
+  };
+
+  const SUBJECT_ORDER = ['Tamil', 'English', 'Mathematics', 'Technology', 'Games'];
+  const SUBJECT_ICONS = {
+    Tamil: 'அ',
+    English: '📖',
+    Mathematics: '🧮',
+    Technology: '💻',
+    Games: '♟️'
   };
 
   function getCourses() {
@@ -201,7 +105,7 @@
     const urlFilter = params.get('filter');
 
     let state = {
-      audience: ['school', 'college', 'adults'].includes(urlCat) ? urlCat : 'all',
+      audience: ['school', 'adults'].includes(urlCat) ? urlCat : 'all',
       type: ['free', 'paid'].includes(urlFilter) ? urlFilter : 'all',
       level: 'all',
       query: ''
@@ -249,26 +153,104 @@
     function filterLocalCourses() {
       const allCourses = getCourses().filter(c => c.available !== false);
       return allCourses.filter(c => {
-        const matchAudience = state.audience === 'all' || (Array.isArray(c.audience) && c.audience.includes(state.audience));
+        const aud = Array.isArray(c.audience) ? c.audience : [];
+        const matchAudience = state.audience === 'all'
+          ? (aud.includes('school') || aud.includes('adults'))
+          : aud.includes(state.audience);
         const matchType = state.type === 'all' || c.type === state.type;
         const matchLevel = state.level === 'all' || c.level === state.level;
         const q = state.query.toLowerCase().trim();
         const matchQuery = !q ||
-          c.title.toLowerCase().includes(q) ||
-          c.desc.toLowerCase().includes(q) ||
-          c.topic.toLowerCase().includes(q);
+          (c.title || '').toLowerCase().includes(q) ||
+          (c.desc || '').toLowerCase().includes(q) ||
+          (c.topic || '').toLowerCase().includes(q);
         return matchAudience && matchType && matchLevel && matchQuery;
       });
     }
 
+    function buildCourseCardHtml(c, idx) {
+      const aud = Array.isArray(c.audience) ? c.audience : [];
+      const catParam = state.audience !== 'all' ? state.audience : (aud[0] || '');
+      const regUrl = `registration.html?course=${encodeURIComponent(c.title)}${catParam ? '&cat=' + encodeURIComponent(catParam) : ''}`;
+      const detailUrl = `course-detail.html?id=${c.detailId || c.id}`;
+
+      const hasType = c.type === 'free' || c.type === 'paid';
+      const badgeClass = c.type === 'free' ? (c.badgeClass || 'badge-free') : 'badge-paid';
+      const badgeText = c.type === 'free' ? (c.badge || 'Free') : 'Paid';
+      const badgeHtml = hasType ? `<span class="course-badge ${badgeClass}"${!c.image ? ' style="position:static"' : ''}>${badgeText}</span>` : '';
+
+      const priceHtml = c.type === 'free'
+        ? '<div class="course-price free">FREE</div>'
+        : (c.type === 'paid' ? `<div class="course-price">${c.price || 'Paid'}${c.oldPrice ? ` <del>${c.oldPrice}</del>` : ''}</div>` : '');
+
+      const descText = (c.desc || '').trim();
+      const descHtml = descText ? `<p class="course-desc">${descText}</p>` : '';
+
+      const durationText = (c.duration || '').trim();
+      const levelText = (c.level || '').trim();
+      const metaHtml = (durationText || levelText)
+        ? `<div class="course-meta">${durationText ? `<span>⏱ ${durationText}</span>` : ''}${levelText ? `<span>📶 ${levelText}</span>` : ''}</div>`
+        : '';
+
+      const audBadges = aud.map(a => `<span class="aud-pill">${AUDIENCE_LABELS[a] || a}</span>`).join('');
+
+      const imgSrc = c.image
+        ? ((c.image.startsWith('http://') || c.image.startsWith('https://') || c.image.startsWith('../') || c.image.startsWith('/'))
+          ? c.image
+          : '../' + c.image)
+        : '';
+
+      const mediaHtml = imgSrc
+        ? `<div class="course-img"><img src="${imgSrc}" alt="${c.title}">${badgeHtml}</div>`
+        : (badgeHtml ? `<div class="course-card-top-bar">${badgeHtml}</div>` : '');
+
+      return `
+        <div class="course-card course-fade-in" style="animation-delay:${Math.min(idx * 45, 270)}ms">
+          ${mediaHtml}
+          <div class="course-body">
+            <div class="course-category">${c.topic}</div>
+            <h3 class="course-title">${c.title}</h3>
+            ${descHtml}
+            <div class="course-aud-pills">${audBadges}</div>
+            ${metaHtml}
+          </div>
+          <div class="course-footer" style="flex-wrap:wrap;gap:10px;${priceHtml ? '' : 'justify-content:flex-end;'}">
+            ${priceHtml}
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="${detailUrl}" class="btn btn-outline-green btn-sm">View Details</a>
+              <a href="${regUrl}" class="btn btn-primary btn-sm">Register <span class="btn-arrow">→</span></a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderCourseCards(filtered) {
+      const seen = new Set();
+      const deduped = filtered.filter(c => {
+        if (seen.has(c.id)) return false;
+        seen.add(c.id);
+        return true;
+      });
 
       if (countEl) {
         const label = AUDIENCE_LABELS[state.audience] || 'All Courses';
-        countEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'course' : 'courses'} in ${label}`;
+        countEl.textContent = `Showing ${deduped.length} ${deduped.length === 1 ? 'course' : 'courses'} in ${label}`;
       }
 
-      if (filtered.length === 0) {
+      if (deduped.length === 0) {
+        if (state.audience === 'adults' && state.type === 'all' && state.level === 'all' && !state.query.trim()) {
+          if (emptyEl) emptyEl.style.display = 'none';
+          coursesGrid.innerHTML = `
+            <div class="adults-coming-soon">
+              <div class="adults-coming-soon-icon">👨‍💼</div>
+              <h3 style="font-size:1.3rem;font-weight:800;color:var(--charcoal);margin-bottom:8px;">Adult Learning Courses Coming Soon</h3>
+              <p style="color:var(--grey-mid);font-size:0.95rem;max-width:520px;margin:0 auto 20px;line-height:1.6;">We are preparing practical upskilling and career-oriented courses for adult learners. Check back soon or explore our School Students courses.</p>
+              <button type="button" class="btn btn-outline-green btn-sm" onclick="document.querySelector('.cat-filter-card[data-audience=\\'school\\']')?.click()">Explore School Students Courses →</button>
+            </div>
+          `;
+          return;
+        }
         coursesGrid.innerHTML = '';
         if (emptyEl) emptyEl.style.display = 'block';
         return;
@@ -276,44 +258,40 @@
 
       if (emptyEl) emptyEl.style.display = 'none';
 
-      coursesGrid.innerHTML = filtered.map((c, idx) => {
-        const catParam = state.audience !== 'all' ? state.audience : (c.audience[0] || '');
-        const regUrl = `registration.html?course=${encodeURIComponent(c.title)}${catParam ? '&cat=' + encodeURIComponent(catParam) : ''}`;
-        const detailUrl = `course-detail.html?id=${c.detailId || c.id}`;
-        const badgeClass = c.type === 'free' ? (c.badgeClass || 'badge-free') : 'badge-paid';
-        const badgeText = c.type === 'free' ? (c.badge || 'Free') : 'Paid';
-        const priceHtml = c.type === 'free'
-          ? '<div class="course-price free">FREE</div>'
-          : `<div class="course-price">${c.price || 'Paid'}${c.oldPrice ? ` <del>${c.oldPrice}</del>` : ''}</div>`;
-        const durationHtml = c.duration ? `<span>⏱ ${c.duration}</span>` : '';
-        const audBadges = (c.audience || []).map(a => `<span class="aud-pill">${AUDIENCE_LABELS[a] || a}</span>`).join('');
+      if (state.audience === 'school') {
+        const grouped = {};
+        deduped.forEach(c => {
+          const subj = (c.topic || 'Other').trim();
+          if (!grouped[subj]) grouped[subj] = [];
+          grouped[subj].push(c);
+        });
+        const orderedSubjects = [
+          ...SUBJECT_ORDER.filter(s => grouped[s]),
+          ...Object.keys(grouped).filter(s => !SUBJECT_ORDER.includes(s)).sort()
+        ];
 
-        return `
-          <div class="course-card course-fade-in" style="animation-delay:${Math.min(idx * 55, 280)}ms">
-            <div class="course-img">
-              <img src="${c.image}" alt="${c.title}">
-              <span class="course-badge ${badgeClass}">${badgeText}</span>
-            </div>
-            <div class="course-body">
-              <div class="course-category">${c.topic}</div>
-              <h3 class="course-title">${c.title}</h3>
-              <p class="course-desc">${c.desc}</p>
-              <div class="course-aud-pills">${audBadges}</div>
-              <div class="course-meta">
-                ${durationHtml}
-                <span>📶 ${c.level}</span>
+        coursesGrid.innerHTML = orderedSubjects.map(subj => {
+          const list = grouped[subj];
+          const icon = SUBJECT_ICONS[subj] || '📚';
+          return `
+            <div class="subject-section">
+              <div class="subject-header">
+                <div class="subject-title-wrap">
+                  <span class="subject-icon">${icon}</span>
+                  <h3 class="subject-title">${subj}</h3>
+                </div>
+                <span class="subject-count">${list.length} ${list.length === 1 ? 'Course' : 'Courses'}</span>
+              </div>
+              <div class="courses-grid">
+                ${list.map((c, idx) => buildCourseCardHtml(c, idx)).join('')}
               </div>
             </div>
-            <div class="course-footer" style="flex-wrap:wrap;gap:10px;">
-              ${priceHtml}
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <a href="${detailUrl}" class="btn btn-outline-green btn-sm">View Details</a>
-                <a href="${regUrl}" class="btn btn-primary btn-sm">Register <span class="btn-arrow">→</span></a>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
+        return;
+      }
+
+      coursesGrid.innerHTML = `<div class="courses-grid">${deduped.map((c, idx) => buildCourseCardHtml(c, idx)).join('')}</div>`;
     }
 
     catTabs.forEach(card => {
@@ -410,25 +388,27 @@
         }
 
         if (sectorGrid) {
-          sectorGrid.innerHTML = matches.slice(0, 4).map((c, idx) => {
-            const badgeClass = c.type === 'free' ? 'badge-free' : 'badge-paid';
-            const badgeText = c.type === 'free' ? 'FREE' : (c.price || 'Paid');
-            return `
-              <a href="course-detail.html?id=${c.detailId || c.id}" class="sector-mini-card" style="animation-delay:${idx * 55}ms">
-                <div>
-                  <div class="sector-mini-top">
-                    <span class="sector-mini-topic">${c.topic}</span>
-                    <span class="status-badge ${badgeClass}" style="position:static;font-size:0.7rem;">${badgeText}</span>
+          if (kind === 'audience' && val === 'adults' && matches.length === 0) {
+            sectorGrid.innerHTML = '<p style="color:var(--grey-mid);font-size:0.92rem;grid-column:1/-1;padding:16px;background:var(--grey);border-radius:var(--radius);text-align:center;">Adult Learning Courses Coming Soon.</p>';
+          } else {
+            sectorGrid.innerHTML = matches.slice(0, 4).map((c, idx) => {
+              const hasType = c.type === 'free' || c.type === 'paid';
+              const badgeClass = c.type === 'free' ? 'badge-free' : 'badge-paid';
+              const badgeText = c.type === 'free' ? 'FREE' : (c.price || 'Paid');
+              return `
+                <a href="course-detail.html?id=${c.detailId || c.id}" class="sector-mini-card" style="animation-delay:${idx * 55}ms">
+                  <div>
+                    <div class="sector-mini-top">
+                      <span class="sector-mini-topic">${c.topic}</span>
+                      ${hasType ? `<span class="status-badge ${badgeClass}" style="position:static;font-size:0.7rem;">${badgeText}</span>` : ''}
+                    </div>
+                    <div class="sector-mini-title">${c.title}</div>
                   </div>
-                  <div class="sector-mini-title">${c.title}</div>
-                </div>
-                <div class="sector-mini-meta">
-                  ${c.duration ? `<span>⏱ ${c.duration}</span>` : ''}
-                  <span>📶 ${c.level}</span>
-                </div>
-              </a>
-            `;
-          }).join('') || '<p style="color:var(--grey-mid);font-size:0.9rem;">No courses available in this category yet.</p>';
+                  ${(c.duration || c.level) ? `<div class="sector-mini-meta">${c.duration ? `<span>⏱ ${c.duration}</span>` : ''}${c.level ? `<span>📶 ${c.level}</span>` : ''}</div>` : ''}
+                </a>
+              `;
+            }).join('') || '<p style="color:var(--grey-mid);font-size:0.9rem;">No courses available in this category yet.</p>';
+          }
         }
 
         if (syncMainGrid && kind === 'audience') {
@@ -517,17 +497,26 @@
 
       detailTitleEl.textContent = loadedCourse.title;
       const descEl = document.getElementById('courseDesc');
-      if (descEl) descEl.textContent = loadedCourse.desc;
+      if (descEl) descEl.textContent = loadedCourse.desc || 'Course details will be updated by Needers Nest.';
       const priceEl = document.getElementById('detailStickyPrice');
       if (priceEl) {
-        priceEl.className = 'sticky-price' + (loadedCourse.type === 'free' ? ' free-price' : '');
-        priceEl.innerHTML = loadedCourse.type === 'free'
-          ? `FREE${loadedCourse.oldPrice ? ` <span>${loadedCourse.oldPrice}</span>` : ''}`
-          : `${loadedCourse.price}${loadedCourse.oldPrice ? ` <span>${loadedCourse.oldPrice}</span>` : ''}`;
+        if (loadedCourse.type === 'free') {
+          priceEl.className = 'sticky-price free-price';
+          priceEl.innerHTML = `FREE${loadedCourse.oldPrice ? ` <span>${loadedCourse.oldPrice}</span>` : ''}`;
+        } else if (loadedCourse.type === 'paid') {
+          priceEl.className = 'sticky-price';
+          priceEl.innerHTML = `${loadedCourse.price || 'Paid'}${loadedCourse.oldPrice ? ` <span>${loadedCourse.oldPrice}</span>` : ''}`;
+        } else {
+          priceEl.className = 'sticky-price';
+          priceEl.textContent = loadedCourse.topic || 'Course';
+        }
       }
       const previewImg = document.getElementById('detailPreviewImg');
       if (previewImg && loadedCourse.image) {
-        previewImg.src = loadedCourse.image;
+        const dImg = (loadedCourse.image.startsWith('http://') || loadedCourse.image.startsWith('https://') || loadedCourse.image.startsWith('../') || loadedCourse.image.startsWith('/'))
+          ? loadedCourse.image
+          : '../' + loadedCourse.image;
+        previewImg.src = dImg;
         previewImg.alt = loadedCourse.title;
       }
       const enrollName = document.getElementById('enrollCourseName');
@@ -540,8 +529,12 @@
       if (loadedCourse.enrolled) {
         detailEnrollBtn.textContent = 'Enrolled ✓ (Go to Dashboard)';
         detailEnrollBtn.dataset.enrolled = '1';
+      } else if (loadedCourse.type === 'free') {
+        detailEnrollBtn.innerHTML = 'Enroll for Free <span class="btn-arrow">→</span>';
+      } else if (loadedCourse.type === 'paid') {
+        detailEnrollBtn.innerHTML = `Enroll Now (${loadedCourse.price || 'Paid'}) <span class="btn-arrow">→</span>`;
       } else {
-        detailEnrollBtn.innerHTML = (loadedCourse.type === 'free' ? 'Enroll for Free' : `Enroll Now (${loadedCourse.price})`) + ' <span class="btn-arrow">→</span>';
+        detailEnrollBtn.innerHTML = 'Register Now <span class="btn-arrow">→</span>';
       }
     }
 

@@ -166,3 +166,162 @@
 
   loadStudentDashboard();
 })();
+
+
+/* =========================================
+   MY CONSULTATIONS (Student Dashboard)
+   ========================================= */
+(function initStudentConsultations() {
+  const container = document.getElementById('studentConsultationsContainer');
+  if (!container) return;
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function statusClass(st) {
+    if (st === 'Confirmed' || st === 'Completed') return 'status-active';
+    if (st === 'Pending') return 'status-pending';
+    return 'status-inactive';
+  }
+
+  async function loadConsultations() {
+    try {
+      const res = await fetch('../api/student/consultations.php', { credentials: 'same-origin' });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Failed');
+      const list = Array.isArray(data.bookings) ? data.bookings : [];
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div style="text-align:center;padding:24px 16px;background:var(--grey);border-radius:var(--radius);">
+            <div style="font-size:0.95rem;font-weight:700;color:var(--charcoal);margin-bottom:6px;">No consultation bookings yet</div>
+            <p style="font-size:0.85rem;color:var(--grey-mid);margin-bottom:14px;">Book a session with an Education or Career Consultant for personalized guidance.</p>
+            <a href="consultants.html" class="btn btn-primary btn-sm">Explore Consultants →</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Consultant</th>
+                <th>Type &amp; Mode</th>
+                <th>Date &amp; Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(b => {
+                const canCancel = b.booking_status === 'Pending' || b.booking_status === 'Confirmed';
+                const canReview = b.booking_status === 'Completed' && !b.has_review;
+                return `
+                  <tr>
+                    <td><strong>${esc(b.booking_reference)}</strong></td>
+                    <td>
+                      <strong>${esc(b.consultant_name)}</strong>
+                      <div style="font-size:0.75rem;color:var(--grey-mid)">${esc(b.category_name)}</div>
+                    </td>
+                    <td>
+                      <div>${esc(b.consultation_type)}</div>
+                      <div style="font-size:0.75rem;color:var(--grey-mid)">${esc(b.consultation_mode)}</div>
+                    </td>
+                    <td>
+                      <div>${esc(b.booking_date)}</div>
+                      <div style="font-size:0.75rem;color:var(--grey-mid)">${esc(b.booking_time)}</div>
+                    </td>
+                    <td>
+                      <span class="status-badge ${statusClass(b.booking_status)}" style="position:static">${esc(b.booking_status)}</span>
+                      ${b.meeting_link ? `<div style="margin-top:6px;"><a href="${esc(b.meeting_link)}" target="_blank" rel="noopener" style="font-size:0.78rem;font-weight:700;color:var(--green);">Join Online Meeting →</a></div>` : ''}
+                    </td>
+                    <td>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        ${canCancel ? `<button type="button" class="btn btn-outline btn-sm" style="color:#EF4444;border-color:#EF4444;" data-cancel-booking="${b.id}">Cancel</button>` : ''}
+                        ${canReview ? `<button type="button" class="btn btn-outline-green btn-sm" data-review-booking="${b.id}">Review</button>` : ''}
+                        ${b.has_review ? '<span style="font-size:0.78rem;color:var(--green);font-weight:600;">Reviewed ✓</span>' : ''}
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } catch (_) {
+      container.innerHTML = '<p style="color:var(--grey-mid);font-size:0.88rem;">Unable to load consultations right now. Run via XAMPP and ensure you are logged in.</p>';
+    }
+  }
+
+  container.addEventListener('click', async (e) => {
+    const cancelBtn = e.target.closest('[data-cancel-booking]');
+    if (cancelBtn) {
+      if (!confirm('Are you sure you want to cancel this consultation booking?')) return;
+      try {
+        const csrf = typeof fetchCsrfToken === 'function' ? await fetchCsrfToken() : '';
+        const res = await fetch('../api/student/consultations.php', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
+          body: JSON.stringify({ action: 'cancel', booking_id: Number(cancelBtn.dataset.cancelBooking) })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast(data.error || 'Could not cancel booking.', 'warning');
+          return;
+        }
+        showToast(data.message || 'Booking cancelled.', 'success');
+        loadConsultations();
+      } catch (_) {
+        showToast('Server unavailable.', 'warning');
+      }
+      return;
+    }
+
+    const revBtn = e.target.closest('[data-review-booking]');
+    if (revBtn) {
+      document.getElementById('reviewBookingId').value = revBtn.dataset.reviewBooking;
+      openModal('reviewConsultantModal');
+    }
+  });
+
+  document.getElementById('reviewConsultantForm')?.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    try {
+      const csrf = typeof fetchCsrfToken === 'function' ? await fetchCsrfToken() : '';
+      const res = await fetch('../api/consultants/review.php', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
+        body: JSON.stringify({
+          booking_id: Number(this.booking_id.value),
+          rating: Number(this.rating.value),
+          review_text: this.review_text.value.trim()
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        showToast(data.error || 'Could not submit review.', 'warning');
+        return;
+      }
+      showToast(data.message || 'Review submitted!', 'success');
+      this.review_text.value = '';
+      closeModal('reviewConsultantModal');
+      loadConsultations();
+    } catch (_) {
+      showToast('Server unavailable.', 'warning');
+    }
+  });
+
+  loadConsultations();
+})();

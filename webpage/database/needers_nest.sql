@@ -40,14 +40,14 @@ CREATE TABLE IF NOT EXISTS `courses` (
   `slug` VARCHAR(120) NOT NULL,
   `title` VARCHAR(160) NOT NULL,
   `topic` VARCHAR(80) NOT NULL,
-  `level` ENUM('Beginner', 'Intermediate', 'Advanced') NOT NULL DEFAULT 'Beginner',
-  `course_type` ENUM('free', 'paid') NOT NULL DEFAULT 'free',
+  `level` ENUM('Beginner', 'Intermediate', 'Advanced') DEFAULT NULL,
+  `course_type` ENUM('free', 'paid') DEFAULT NULL,
   `price` DECIMAL(10, 2) NOT NULL DEFAULT 0.00,
   `old_price` DECIMAL(10, 2) DEFAULT NULL,
   `duration` VARCHAR(60) DEFAULT NULL,
   `badge_label` VARCHAR(40) DEFAULT NULL,
   `image_url` VARCHAR(255) DEFAULT NULL,
-  `short_description` TEXT NOT NULL,
+  `short_description` TEXT DEFAULT NULL,
   `full_description` TEXT DEFAULT NULL,
   `is_available` TINYINT(1) NOT NULL DEFAULT 1,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -282,25 +282,35 @@ INSERT IGNORE INTO `gallery_categories` (`id`, `name`, `slug`) VALUES
 -- SEED DATA: Existing Courses & Category Assignments
 -- ============================================================
 INSERT INTO `courses` (`id`, `slug`, `title`, `topic`, `level`, `course_type`, `price`, `old_price`, `duration`, `badge_label`, `image_url`, `short_description`, `is_available`) VALUES
-(1, 'web-development-basics', 'Web Development Basics', 'Technology', 'Beginner', 'free', 0.00, NULL, '8 Weeks', 'Popular', 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=600&q=80', 'Learn HTML, CSS, and JavaScript from scratch. Build real websites and launch your tech career.', 1),
-(2, 'python-programming', 'Python Programming', 'Programming', 'Intermediate', 'paid', 999.00, 2499.00, '10 Weeks', 'Paid', 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=80', 'Master Python from basics to advanced. Build projects, automation scripts, and data tools.', 1),
-(3, 'communication-skills', 'Communication Skills', 'Soft Skills', 'Beginner', 'free', 0.00, NULL, '4 Weeks', 'Free', 'https://images.unsplash.com/photo-1560439514-4e9645039924?w=600&q=80', 'Develop powerful speaking, listening, and writing abilities for professional success.', 1),
-(4, 'english-speaking', 'English Speaking', 'Language', 'Beginner', 'free', 0.00, NULL, '6 Weeks', 'Free', 'https://images.unsplash.com/photo-1543269865-cbf427effbad?w=600&q=80', 'Build confidence in English through real conversations, grammar tips, and vocabulary exercises.', 1),
-(5, 'graphic-design', 'Graphic Design', 'Design', 'Beginner', 'paid', 799.00, 1999.00, '8 Weeks', 'Paid', 'https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&q=80', 'Learn Canva, Photoshop, and design principles to create stunning visuals for brands.', 1),
-(6, 'career-guidance', 'Career Guidance', 'Career', 'Beginner', 'free', 0.00, NULL, '2 Weeks', 'Free', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80', 'Discover your strengths, choose the right career path, and create a roadmap for success.', 1),
-(7, 'interview-preparation', 'Interview Preparation', 'Career', 'Intermediate', 'paid', 499.00, 1499.00, '3 Weeks', 'Paid', 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&q=80', 'Master interview techniques, HR rounds, group discussions, and body language for success.', 1),
-(8, 'computer-fundamentals', 'Computer Fundamentals', 'Technology', 'Beginner', 'free', 0.00, NULL, '3 Weeks', 'Free', 'https://images.unsplash.com/photo-1587620962725-abab19836f17?w=600&q=80', 'From typing to MS Office — master the basics every modern professional needs to know.', 1)
-ON DUPLICATE KEY UPDATE `title` = VALUES(`title`);
+(1, 'tamil-alphabet-and-reading-basics', 'Tamil Alphabet and Reading Basics', 'Tamil', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/tamil-alphabet.png', NULL, 1),
+(2, 'tamil-handwriting', 'Tamil Handwriting', 'Tamil', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/tamil-handwriting.jpg', NULL, 1),
+(3, 'creative-writing-in-tamil', 'Creative Writing in Tamil', 'Tamil', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/tamil-creative-writing.jpg', NULL, 1),
+(4, 'tamil-public-speaking', 'Tamil Public Speaking', 'Tamil', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/tamil-public-speaking.jpg', NULL, 1),
+(5, 'phonics', 'Phonics', 'English', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/phonics.jpg', NULL, 1),
+(6, 'spoken-english', 'Spoken English', 'English', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/spoken-english.jpg', NULL, 1),
+(7, 'english-grammar', 'English Grammar', 'English', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/english-grammar.jpg', NULL, 1),
+(8, 'paragraph-and-essay-writing', 'Paragraph and Essay Writing', 'English', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/paragraph-essay-writing.png', NULL, 1),
+(9, 'story-telling', 'Story Telling', 'English', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/story-telling.jpg', NULL, 1),
+(10, 'public-speaking-and-presentation', 'Public Speaking and Presentation', 'English', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/public-speaking-presentation.jpg', NULL, 1),
+(11, 'number-ninjas', 'Number Ninjas', 'Mathematics', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/number-ninjas.jpg', NULL, 1),
+(12, 'tables-and-operation-boot-camp', 'Tables and Operation Boot Camp', 'Mathematics', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/tables-operation-bootcamp.jpg', NULL, 1),
+(13, 'basic-math', 'Basic Math', 'Mathematics', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/basic-math.png', NULL, 1),
+(14, 'computer-basics', 'Computer Basics', 'Technology', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/computer-basics.png', NULL, 1),
+(15, 'web-design-basics', 'Web Design Basics', 'Technology', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/web-design-basics.png', NULL, 1),
+(16, 'presentation-pro', 'Presentation Pro', 'Technology', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/presentation-pro.jpg', NULL, 1),
+(17, 'ms-office', 'MS Office', 'Technology', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/ms-office.png', NULL, 1),
+(18, 'introduction-to-ai', 'Introduction to AI', 'Technology', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/introduction-to-ai.png', NULL, 1),
+(19, 'canva', 'Canva', 'Technology', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/canva.png', NULL, 1),
+(20, 'chess', 'Chess', 'Games', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/chess.jpg', NULL, 1),
+(21, 'rubiks-cube', 'Rubik''s Cube', 'Games', NULL, NULL, 0.00, NULL, NULL, NULL, 'images/rubiks-cube.jpg', NULL, 1)
+ON DUPLICATE KEY UPDATE `title` = VALUES(`title`), `topic` = VALUES(`topic`);
 
 INSERT IGNORE INTO `course_categories` (`course_id`, `category_slug`) VALUES
-(1, 'school'), (1, 'college'), (1, 'adults'),
-(2, 'school'), (2, 'college'), (2, 'adults'),
-(3, 'school'), (3, 'college'), (3, 'adults'),
-(4, 'school'), (4, 'college'), (4, 'adults'),
-(5, 'college'), (5, 'adults'),
-(6, 'school'), (6, 'college'),
-(7, 'college'), (7, 'adults'),
-(8, 'school'), (8, 'adults');
+(1, 'school'), (2, 'school'), (3, 'school'), (4, 'school'),
+(5, 'school'), (6, 'school'), (7, 'school'), (8, 'school'), (9, 'school'), (10, 'school'),
+(11, 'school'), (12, 'school'), (13, 'school'),
+(14, 'school'), (15, 'school'), (16, 'school'), (17, 'school'), (18, 'school'), (19, 'school'),
+(20, 'school'), (21, 'school');
 
 -- ============================================================
 -- SEED DATA: Verified Mentors & Trainers
@@ -312,3 +322,117 @@ INSERT INTO `trainers` (`id`, `full_name`, `designation`, `qualification`, `expe
 (4, 'K. Praveen Kumar, M.E.', 'Technical Assistant', 'M.E.', NULL, 'Highway Department', 'Technical Assistant in the Highway Department, guiding students with practical career perspective and engineering insight.', 'images/praveen.jpg', 1, 4),
 (5, 'K. Ramkumar, B.E., M.B.A.', 'Builder by Profession', 'B.E., M.B.A.', NULL, 'Construction & Infrastructure', 'Builder by Profession with B.E. and M.B.A. qualifications.', 'images/ramkumar.jpg', 1, 5)
 ON DUPLICATE KEY UPDATE `full_name` = VALUES(`full_name`);
+
+
+-- ============================================================
+-- CONSULTANT MANAGEMENT SYSTEM TABLES
+-- ============================================================
+CREATE TABLE IF NOT EXISTS `consultant_categories` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `slug` VARCHAR(50) NOT NULL,
+  `category_name` VARCHAR(100) NOT NULL,
+  `description` TEXT DEFAULT NULL,
+  `status` ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_consultant_cat_slug` (`slug`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `consultants` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `category_id` INT UNSIGNED NOT NULL,
+  `full_name` VARCHAR(160) NOT NULL,
+  `designation` VARCHAR(160) NOT NULL,
+  `qualification` VARCHAR(200) DEFAULT NULL,
+  `experience` VARCHAR(120) DEFAULT NULL,
+  `specialization` TEXT DEFAULT NULL,
+  `languages` VARCHAR(200) DEFAULT NULL,
+  `profile_photo` VARCHAR(255) DEFAULT NULL,
+  `introduction` TEXT DEFAULT NULL,
+  `consultation_fee` VARCHAR(60) DEFAULT NULL,
+  `free_initial_consultation` TINYINT(1) NOT NULL DEFAULT 0,
+  `consultation_modes` VARCHAR(30) NOT NULL DEFAULT 'online,offline',
+  `meeting_link` VARCHAR(255) DEFAULT NULL,
+  `status` ENUM('published', 'unpublished') NOT NULL DEFAULT 'published',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_consultants_cat_status` (`category_id`, `status`),
+  CONSTRAINT `fk_consultants_category` FOREIGN KEY (`category_id`) REFERENCES `consultant_categories` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `consultant_availability` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `consultant_id` INT UNSIGNED NOT NULL,
+  `available_date` DATE NOT NULL,
+  `start_time` TIME NOT NULL,
+  `end_time` TIME NOT NULL,
+  `slot_status` ENUM('available', 'booked', 'unavailable') NOT NULL DEFAULT 'available',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_consultant_slot` (`consultant_id`, `available_date`, `start_time`, `end_time`),
+  KEY `idx_avail_date_status` (`consultant_id`, `available_date`, `slot_status`),
+  CONSTRAINT `fk_avail_consultant` FOREIGN KEY (`consultant_id`) REFERENCES `consultants` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `consultation_bookings` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `booking_reference` VARCHAR(40) NOT NULL,
+  `student_id` INT UNSIGNED DEFAULT NULL,
+  `consultant_id` INT UNSIGNED NOT NULL,
+  `availability_id` INT UNSIGNED DEFAULT NULL,
+  `consultation_type` VARCHAR(120) NOT NULL,
+  `student_name` VARCHAR(140) NOT NULL,
+  `contact_number` VARCHAR(30) NOT NULL,
+  `email` VARCHAR(190) NOT NULL,
+  `booking_date` DATE NOT NULL,
+  `booking_time` VARCHAR(40) NOT NULL,
+  `consultation_mode` ENUM('Online', 'Offline') NOT NULL DEFAULT 'Online',
+  `requirement` TEXT NOT NULL,
+  `booking_status` ENUM('Pending', 'Confirmed', 'Completed', 'Cancelled', 'Rejected') NOT NULL DEFAULT 'Pending',
+  `admin_notes` TEXT DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_booking_ref` (`booking_reference`),
+  KEY `idx_booking_student` (`student_id`),
+  KEY `idx_booking_consultant_date` (`consultant_id`, `booking_date`, `booking_status`),
+  CONSTRAINT `fk_booking_student` FOREIGN KEY (`student_id`) REFERENCES `users` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `fk_booking_consultant` FOREIGN KEY (`consultant_id`) REFERENCES `consultants` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `consultant_questions` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `consultant_id` INT UNSIGNED DEFAULT NULL,
+  `student_id` INT UNSIGNED DEFAULT NULL,
+  `student_name` VARCHAR(140) NOT NULL,
+  `email` VARCHAR(190) NOT NULL,
+  `question` TEXT NOT NULL,
+  `admin_reply` TEXT DEFAULT NULL,
+  `status` ENUM('pending', 'answered', 'archived') NOT NULL DEFAULT 'pending',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_cq_consultant` (`consultant_id`, `status`),
+  CONSTRAINT `fk_cq_consultant` FOREIGN KEY (`consultant_id`) REFERENCES `consultants` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `consultant_reviews` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `consultant_id` INT UNSIGNED NOT NULL,
+  `booking_id` INT UNSIGNED NOT NULL,
+  `student_id` INT UNSIGNED DEFAULT NULL,
+  `student_name` VARCHAR(140) NOT NULL,
+  `rating` TINYINT UNSIGNED NOT NULL,
+  `review_text` TEXT NOT NULL,
+  `status` ENUM('pending', 'approved', 'rejected') NOT NULL DEFAULT 'pending',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_review_booking` (`booking_id`),
+  KEY `idx_review_consultant` (`consultant_id`, `status`),
+  CONSTRAINT `fk_review_consultant` FOREIGN KEY (`consultant_id`) REFERENCES `consultants` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_review_booking` FOREIGN KEY (`booking_id`) REFERENCES `consultation_bookings` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT INTO `consultant_categories` (`id`, `slug`, `category_name`, `description`, `status`) VALUES
+(1, 'education', 'Education Consultants', 'School Education Guidance, College Education Guidance, Course Selection, Higher Education Guidance, Study Planning, Academic Improvement, Scholarship Guidance, and Admission Guidance.', 'active'),
+(2, 'career', 'Career Consultants', 'Career Path Guidance, Job Opportunities, Resume Preparation, Interview Preparation, Skill Development, Career Planning, and Career Transition Guidance.', 'active')
+ON DUPLICATE KEY UPDATE `category_name` = VALUES(`category_name`), `description` = VALUES(`description`);

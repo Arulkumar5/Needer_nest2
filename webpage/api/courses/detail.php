@@ -39,20 +39,22 @@ try {
         $enrolled = (bool) $eStmt->fetch();
     }
 
-    $isFree = $row['course_type'] === 'free';
+    $courseType = $row['course_type'] ?? '';
+    $isFree = $courseType === 'free';
+    $isPaid = $courseType === 'paid';
     json_response([
         'ok' => true,
         'course' => [
             'id'        => (int) $row['id'],
             'title'     => $row['title'],
             'topic'     => $row['topic'],
-            'level'     => $row['level'],
-            'type'      => $row['course_type'],
-            'price'     => $isFree ? 'FREE' : ('₹' . number_format((float) $row['price'], 0)),
+            'level'     => $row['level'] ?? '',
+            'type'      => $courseType,
+            'price'     => $isFree ? 'FREE' : ($isPaid ? ('₹' . number_format((float) $row['price'], 0)) : ''),
             'oldPrice'  => $row['old_price'] ? ('₹' . number_format((float) $row['old_price'], 0)) : '',
             'duration'  => $row['duration'] ?? '',
             'image'     => $row['image_url'] ?? '',
-            'desc'      => $row['short_description'],
+            'desc'      => $row['short_description'] ?? '',
             'audience'  => $row['categories_csv'] ? explode(',', $row['categories_csv']) : [],
             'available' => (bool) $row['is_available'],
             'enrolled'  => $enrolled,

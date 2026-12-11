@@ -44,8 +44,11 @@
       <a href="training.html" class="sidebar-link">
         <span class="sl-icon">🎯</span> Training Programs
       </a>
-      <a href="community.html" class="sidebar-link">
-        <span class="sl-icon">🌐</span> Community
+      <a href="#my-consultations" class="sidebar-link">
+        <span class="sl-icon">🧭</span> My Consultations
+      </a>
+      <a href="consultants.html" class="sidebar-link">
+        <span class="sl-icon">📅</span> Book Consultation
       </a>
       <div class="sidebar-label">Account</div>
       <a href="#" class="sidebar-link" onclick="openModal('studentProfileModal');return false;">
@@ -210,7 +213,7 @@
 
       <!-- Community / Announcements -->
       <div class="dash-card">
-        <div class="dash-card-title">Announcements 📢 <a href="community.html" class="dash-view-all">View Community →</a></div>
+        <div class="dash-card-title">Announcements 📢</div>
         <div style="display:flex;flex-direction:column;gap:12px" id="studentAnnouncementsList">
           <div style="padding:14px;border-radius:var(--radius);background:var(--grey);border-left:4px solid var(--green)">
             <div style="font-size:0.85rem;font-weight:700;color:var(--charcoal);margin-bottom:4px">🎉 New Batch Starting Dec 15!</div>
@@ -228,6 +231,14 @@
             <div style="font-size:0.75rem;color:var(--green);margin-top:6px">Posted: Nov 20, 2026</div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- My Consultations -->
+    <div class="dash-card" id="my-consultations" style="margin-bottom:24px;scroll-margin-top:84px;">
+      <div class="dash-card-title">My Consultations 🧭 <a href="consultants.html" class="dash-view-all">Book New Consultation →</a></div>
+      <div id="studentConsultationsContainer">
+        <p style="color:var(--grey-mid);font-size:0.9rem;">Loading your consultation bookings...</p>
       </div>
     </div>
 
@@ -312,6 +323,33 @@
         </select>
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Save Profile ✓</button>
+    </form>
+  </div>
+</div>
+
+<!-- Review Consultant Modal -->
+<div class="modal-overlay" id="reviewConsultantModal">
+  <div class="modal" style="max-width:480px">
+    <button class="modal-close">✕</button>
+    <h2 class="modal-title">Rate Your Consultation</h2>
+    <p class="modal-sub">Share your experience with your consultant.</p>
+    <form id="reviewConsultantForm">
+      <input type="hidden" name="booking_id" id="reviewBookingId" value="">
+      <div class="form-group">
+        <label class="form-label" for="reviewRating">Rating</label>
+        <select id="reviewRating" name="rating" class="form-select" required>
+          <option value="5">⭐⭐⭐⭐⭐ (5 - Excellent)</option>
+          <option value="4">⭐⭐⭐⭐ (4 - Very Good)</option>
+          <option value="3">⭐⭐⭐ (3 - Good)</option>
+          <option value="2">⭐⭐ (2 - Fair)</option>
+          <option value="1">⭐ (1 - Needs Improvement)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reviewText">Your Review</label>
+        <textarea id="reviewText" name="review_text" class="form-textarea" style="min-height:90px" placeholder="Write your feedback..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Submit Review ✓</button>
     </form>
   </div>
 </div>
